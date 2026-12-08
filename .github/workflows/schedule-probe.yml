@@ -1,6 +1,8 @@
 name: Schedule timing probe
 
 on:
+  push:
+    branches: [ 'codex-schedule-probe-check-e01d7689c6' ]
   schedule:
     - cron: '47 19 * * *'
   workflow_dispatch:
