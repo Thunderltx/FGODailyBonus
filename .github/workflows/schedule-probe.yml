@@ -1,0 +1,16 @@
+name: Schedule timing probe
+
+on:
+  schedule:
+    - cron: '47 19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  record-time:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print UTC time
+        run: |
+          date -u '+%Y-%m-%dT%H:%M:%SZ'
