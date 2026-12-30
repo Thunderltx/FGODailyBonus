@@ -9,6 +9,10 @@ on:
     - cron: '47 19 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: fgo-daily-check-in-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -47,6 +51,7 @@ jobs:
         print('RSA signing check passed')
         PY
     - name: Daily check-in
+      if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
       run: python main.py
       env:
         userIds: ${{ secrets.GAME_USERIDS }}
